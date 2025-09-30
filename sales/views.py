@@ -2,18 +2,21 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from .models import Sale
 from .forms import SaleForm
+from django.contrib.auth.decorators import login_required
 
-
+@login_required
 def sale_list_page(request):
     sales = Sale.objects.all()
     return render(request, "sales/list.html", {"sales": sales})
 
 
+@login_required
 def sale_detail_page(request, pk):
     sale = get_object_or_404(Sale, pk=pk)
     return render(request, "sales/detail.html", {"sale": sale})
 
 
+@login_required
 def sale_add_page(request):
     if request.method == "POST":
         form = SaleForm(request.POST)

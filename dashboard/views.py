@@ -2,8 +2,9 @@ from django.shortcuts import render
 from django.db.models import Count, Sum
 from bikes.models import Bike
 from sales.models import Sale
+from django.contrib.auth.decorators import login_required
 
-
+@login_required
 def dashboard_page(request):
     # List of sales
     sales_list = Sale.objects.all()

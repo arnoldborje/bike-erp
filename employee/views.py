@@ -2,8 +2,10 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.models import User
 from .models import Employee
 from .forms import EmployeeForm
+from django.contrib.auth.decorators import login_required
 
 
+@login_required
 def employee_list_page(request):
     employees = Employee.objects.all()
     
@@ -11,6 +13,8 @@ def employee_list_page(request):
     return render(request, 'employees/list.html', {'employees': employees})
 
 
+
+@login_required
 def employee_add_page(request):
     if request.method == 'POST':
         form = EmployeeForm(request.POST)
@@ -33,6 +37,7 @@ def employee_add_page(request):
     return render(request, 'employees/add.html', {'form': form, 'title': 'Add Employee'})
 
 
+@login_required
 def employee_edit_page(request, pk):
     employee = get_object_or_404(Employee, pk=pk)
     if request.method == 'POST':
@@ -45,6 +50,7 @@ def employee_edit_page(request, pk):
     return render(request, 'employees/edit.html', {'form': form, 'title': 'Edit Employee'})
 
 
+@login_required
 def employee_delete_page(request, pk):
     employee = get_object_or_404(Employee, pk=pk)
     if request.method == 'POST':
